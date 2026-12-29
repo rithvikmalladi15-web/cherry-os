@@ -33,6 +33,34 @@ def recolor(text, old, new):
 SUGGESTED = "#6DB442"
 
 
+# Mint's neutral greys become Cherry's slate (design/README.md): grey level -> color
+SLATE = ((0x00, (0x00, 0x00, 0x00)), (0x22, (0x1b, 0x1e, 0x25)), (0x2e, (0x23, 0x27, 0x30)),
+         (0x38, (0x2c, 0x31, 0x3c)), (0x48, (0x3a, 0x40, 0x4d)), (0xa8, (0xa9, 0xb0, 0xbf)),
+         (0xde, (0xe6, 0xe8, 0xec)), (0xff, (0xff, 0xff, 0xff)))
+GREY = re.compile(r"#[0-9a-fA-F]{6}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+")
+
+
+def slate(text):
+    def tint(match):
+        found = match.group(0)
+        if found[0] == "#":
+            parts = rgb(found)
+        else:
+            parts = [int(n) for n in re.findall(r"\d+", found.split("(")[1])]
+        if max(parts) - min(parts) > 10:
+            return found  # a real color, not a grey
+        level = sum(parts) // 3
+        for (low, a), (high, b) in zip(SLATE, SLATE[1:]):
+            if level <= high:
+                t = (level - low) / (high - low)
+                new = [round(x + (y - x) * t) for x, y in zip(a, b)]
+                break
+        if found[0] == "#":
+            return "#%02x%02x%02x" % tuple(new)
+        return found.split("(")[0] + "(%d, %d, %d" % tuple(new)
+    return GREY.sub(tint, text)
+
+
 def make_theme(source, target, old, new):
     """Copy a theme, recolor its text files and rename it. Returns files recolored."""
     shutil.copytree(source, target)
@@ -52,6 +80,8 @@ def make_theme(source, target, old, new):
             out = recolor(text, old, new)
             changed += out != text
             out = recolor(out, SUGGESTED, new)
+            if "Dark" in new_name and name.endswith((".css", "rc", ".xml")):
+                out = slate(out)
             if name == "index.theme":
                 out = out.replace(old_name, new_name)
             if out != text:

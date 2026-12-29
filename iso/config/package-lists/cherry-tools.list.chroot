@@ -2,4 +2,5 @@ pkexec
 polkitd
 ca-certificates
 gocryptfs
+spice-vdagent
 fuse3
