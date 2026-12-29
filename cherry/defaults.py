@@ -9,6 +9,7 @@ DEFAULTS = {
     "panel-launchers": {"launcherList": [
         "nemo.desktop", "firefox-esr.desktop", "org.gnome.Terminal.desktop",
         "org.gnome.Software.desktop", "cherry-control.desktop"]},
+    "workspace-switcher": {"display-type": "buttons"},
     "grouped-window-list": {"pinned-apps": []},
 }
 

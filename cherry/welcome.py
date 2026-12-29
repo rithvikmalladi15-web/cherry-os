@@ -30,6 +30,9 @@ CSS = b"""
 .cherry-welcome stacksidebar row label { padding: 7px 12px; }
 .cherry-welcome stacksidebar list { padding: 6px; }
 .cherry-welcome stacksidebar row { border-radius: 4px; }
+.cherry-welcome stacksidebar row:selected {
+    background: alpha(@theme_fg_color, 0.09); }
+.cherry-welcome stacksidebar row:selected label { color: @theme_fg_color; font-weight: bold; }
 .cherry-welcome .cherry-title { font-size: 28px; font-weight: 300; }
 .cherry-welcome .cherry-go { padding: 4px 18px; }
 """
