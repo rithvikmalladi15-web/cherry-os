@@ -30,6 +30,7 @@ jobs:
           qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 4096 -cdrom *.iso \
             -vga virtio -display none -serial file:shots/serial.log \
             -monitor unix:mon.sock,server,nowait -daemonize
+          sleep 20; echo "sendkey ret" | socat - unix-connect:mon.sock >/dev/null
           for t in 30 60 120 180 240; do
             sleep $((t - ${last:-0})); last=$t
             echo "screendump $PWD/shots/$t.ppm" | socat - unix-connect:mon.sock >/dev/null
