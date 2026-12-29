@@ -1,0 +1,6 @@
+#!/bin/sh
+case "$1" in
+  doctor) exec cherry-doctor ;;
+  control) exec cherry-control ;;
+  *) echo "usage: cherry doctor|control" >&2; exit 2 ;;
+esac

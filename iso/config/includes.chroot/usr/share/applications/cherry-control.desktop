@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+Comment=Quick switches and system health
+Exec=cherry-control
+Icon=cherry
+Categories=GTK;Settings;

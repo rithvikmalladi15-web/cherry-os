@@ -79,7 +79,7 @@ class ImageTest(unittest.TestCase):
     def test_desktop_and_dconf_files_parse(self):
         files = glob.glob(os.path.join(INC, "**/*.desktop"), recursive=True)
         files.append(os.path.join(INC, "etc/dconf/db/local.d/00-cherry"))
-        self.assertEqual(len(files), 3)
+        self.assertEqual(len(files), 4)
         for path in files:
             parser = configparser.ConfigParser(interpolation=None)
             with open(path) as f:

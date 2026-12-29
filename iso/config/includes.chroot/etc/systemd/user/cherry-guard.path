@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the Downloads folder
+
+[Path]
+PathChanged=%h/Downloads
+
+[Install]
+WantedBy=default.target

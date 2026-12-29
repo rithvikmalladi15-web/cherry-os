@@ -1,0 +1,7 @@
+[Unit]
+Description=Check new downloads
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cherry-guard
+Nice=10

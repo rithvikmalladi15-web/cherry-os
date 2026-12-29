@@ -23,8 +23,8 @@ python3 "$ROOT/scripts/build_theme.py" "$OUT/mint-themes" "$inc/usr/share/themes
 cp "$OUT/mint-themes/debian/copyright" "$ROOT/LICENSE" "$inc/usr/share/doc/cherry-theme/"
 
 mkdir -p "$inc/usr/lib/cherry"
-install -m 644 "$ROOT/cherry/settings.py" "$ROOT/cherry/welcome.py" "$inc/usr/lib/cherry/"
-chmod 755 "$OUT/iso/auto/config" "$inc/usr/bin/cherry-welcome" "$OUT"/iso/config/hooks/normal/*.hook.chroot
+install -m 644 "$ROOT"/cherry/*.py "$inc/usr/lib/cherry/"
+chmod 755 "$OUT/iso/auto/config" "$inc"/usr/bin/cherry* "$OUT"/iso/config/hooks/normal/*.hook.chroot
 
 cd "$OUT/iso"
 lb config
