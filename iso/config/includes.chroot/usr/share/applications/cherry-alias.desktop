@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Email Aliases
+Exec=cherry-alias
+Icon=mail-unread
+Categories=GTK;Settings;

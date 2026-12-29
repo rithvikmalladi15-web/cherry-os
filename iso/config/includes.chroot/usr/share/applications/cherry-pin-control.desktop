@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+Exec=cherry-control
+Icon=cherry-pin-control
+NoDisplay=true

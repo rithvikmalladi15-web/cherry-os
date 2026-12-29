@@ -7,8 +7,9 @@ DEFAULTS = {
     "menu": {"menu-custom": True, "menu-icon": "cherry", "menu-label": "Menu"},
     "calendar": {"use-custom-format": True, "custom-format": "%H:%M%n%a %e %b"},
     "panel-launchers": {"launcherList": [
-        "nemo.desktop", "firefox-esr.desktop", "org.gnome.Terminal.desktop",
-        "org.gnome.Software.desktop", "cherry-control.desktop"]},
+        "cherry-pin-files.desktop", "cherry-pin-web.desktop",
+        "cherry-pin-terminal.desktop", "cherry-pin-software.desktop",
+        "cherry-pin-control.desktop"]},
     "workspace-switcher": {"display-type": "buttons"},
     "grouped-window-list": {"pinned-apps": []},
 }

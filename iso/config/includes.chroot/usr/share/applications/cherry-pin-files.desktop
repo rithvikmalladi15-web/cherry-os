@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Exec=nemo
+Icon=cherry-pin-files
+NoDisplay=true

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Exec=gnome-terminal
+Icon=cherry-pin-terminal
+NoDisplay=true

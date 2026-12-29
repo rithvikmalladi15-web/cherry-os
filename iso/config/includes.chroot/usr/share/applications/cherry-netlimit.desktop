@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bandwidth Limit
+Exec=cherry-netlimit
+Icon=network-transmit-receive
+Categories=GTK;Settings;

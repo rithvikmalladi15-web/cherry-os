@@ -4,3 +4,6 @@ ca-certificates
 gocryptfs
 spice-vdagent
 fuse3
+x11-utils
+iproute2
+libcanberra-pulse

@@ -66,7 +66,8 @@ class Welcome(Gtk.ApplicationWindow):
         self.set_icon_name("cherry")
         self.set_titlebar(Gtk.HeaderBar(title="Welcome", show_close_button=True))
 
-        self.stack = Gtk.Stack()
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_UP_DOWN,
+                               transition_duration=220)
         self.stack.add_titled(self.home(), "home", "Welcome")
         self.stack.add_titled(self.steps(), "steps", "First Steps")
         for name, title, text, url in PAGES:

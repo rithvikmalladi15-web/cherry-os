@@ -2,6 +2,6 @@
 case "$1" in
   doctor) exec cherry-doctor ;;
   control) exec cherry-control ;;
-  layout|browsers|packs|adblock|snapshot|limit|heavy|context|install|vault|permissions) tool=$1; shift; exec "cherry-$tool" "$@" ;;
-  *) echo "usage: cherry doctor|control|layout|browsers|packs|adblock|snapshot|limit|heavy|context|install|vault|permissions" >&2; exit 2 ;;
+  layout|browsers|packs|adblock|snapshot|limit|heavy|context|install|vault|permissions|netlimit|alias|tile) tool=$1; shift; exec "cherry-$tool" "$@" ;;
+  *) echo "usage: cherry doctor|control|layout|browsers|packs|adblock|snapshot|limit|heavy|context|install|vault|permissions|netlimit|alias|tile" >&2; exit 2 ;;
 esac

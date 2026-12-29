@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Software Manager
+Exec=gnome-software
+Icon=cherry-pin-software
+NoDisplay=true

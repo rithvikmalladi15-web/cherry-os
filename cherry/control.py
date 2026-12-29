@@ -3,6 +3,7 @@ import shutil
 import subprocess
 
 import doctor
+import tile
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -56,6 +57,10 @@ class Control(Gtk.ApplicationWindow):
             self.stores.append(settings)
             box.pack_start(line(text, switch), False, False, 0)
 
+        auto = Gtk.Switch(active=bool(tile.running()))
+        auto.connect("notify::active", lambda w, _: tile.set_auto(w.get_active()))
+        box.pack_start(line("Auto-tile windows", auto), False, False, 0)
+
         current = output(["powerprofilesctl", "get"]) if shutil.which("powerprofilesctl") else ""
         if current:
             listed = output(["powerprofilesctl", "list"])
@@ -80,6 +85,8 @@ class Control(Gtk.ApplicationWindow):
                               ("Ad blocking", ["cherry-adblock"]),
                               ("App permissions", ["cherry-permissions"]),
                               ("Private notes", ["cherry-vault"]),
+                              ("Bandwidth limit", ["cherry-netlimit"]),
+                              ("Email aliases", ["cherry-alias"]),
                               ("All settings", ["cinnamon-settings"]))):
             button = Gtk.Button(label=text)
             button.connect("clicked", self.launch, command)
