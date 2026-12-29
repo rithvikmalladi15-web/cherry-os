@@ -1,0 +1,5 @@
+#!/bin/sh
+# Start the live system after 5 seconds instead of waiting for Enter.
+set -e
+[ ! -f boot/grub/grub.cfg ] || printf '\nset default=0\nset timeout=5\n' >> boot/grub/grub.cfg
+[ ! -f isolinux/isolinux.cfg ] || sed -i '/^timeout/d;$a timeout 50' isolinux/isolinux.cfg

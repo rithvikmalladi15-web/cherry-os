@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/lib/cherry/perms_ui.py "$@"

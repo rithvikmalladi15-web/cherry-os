@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Private Notes
+Comment=Encrypted notes folder
+Exec=cherry-vault
+Icon=accessories-text-editor
+Categories=GTK;Settings;

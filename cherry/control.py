@@ -71,16 +71,20 @@ class Control(Gtk.ApplicationWindow):
         box.pack_start(Gtk.Separator(), False, False, 0)
         report = Gtk.Label(label=doctor.report(), xalign=0, selectable=True, wrap=True)
         box.pack_start(report, False, False, 0)
-        for text, command in (("Updates", ["gnome-software", "--mode=updates"]),
+        grid = Gtk.Grid(column_spacing=8, row_spacing=8, column_homogeneous=True)
+        for index, (text, command) in enumerate((("Updates", ["gnome-software", "--mode=updates"]),
                               ("Firewall", ["gufw"]),
                               ("Layout", ["cherry-layout"]),
                               ("Browsers", ["cherry-browsers"]),
                               ("Packs", ["cherry-packs"]),
                               ("Ad blocking", ["cherry-adblock"]),
-                              ("All settings", ["cinnamon-settings"])):
+                              ("App permissions", ["cherry-permissions"]),
+                              ("Private notes", ["cherry-vault"]),
+                              ("All settings", ["cinnamon-settings"]))):
             button = Gtk.Button(label=text)
             button.connect("clicked", self.launch, command)
-            box.pack_start(button, False, False, 0)
+            grid.attach(button, index % 2, index // 2, 1, 1)
+        box.pack_start(grid, False, False, 0)
         self.add(box)
 
     def launch(self, _, command):

@@ -26,7 +26,7 @@ mkdir -p "$inc/usr/lib/cherry"
 install -m 644 "$ROOT"/cherry/*.py "$inc/usr/lib/cherry/"
 rm -rf "$inc/usr/lib/cherry/packs"
 cp -R "$ROOT/packs" "$inc/usr/lib/cherry/packs"
-chmod 755 "$OUT/iso/auto/config" "$inc"/usr/bin/cherry* "$OUT"/iso/config/hooks/normal/*.hook.chroot
+chmod 755 "$OUT/iso/auto/config" "$inc"/usr/bin/cherry* "$OUT"/iso/config/hooks/normal/*.hook.*
 
 cd "$OUT/iso"
 lb config

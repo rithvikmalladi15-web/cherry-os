@@ -1,3 +1,5 @@
 pkexec
 polkitd
 ca-certificates
+gocryptfs
+fuse3

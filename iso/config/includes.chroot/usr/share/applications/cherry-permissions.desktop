@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=App permissions
+Comment=What your apps can access
+Exec=cherry-permissions
+Icon=security-high
+Categories=GTK;Settings;
