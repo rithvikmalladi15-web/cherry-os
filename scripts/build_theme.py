@@ -29,6 +29,10 @@ def recolor(text, old, new):
     return re.sub(pattern, lambda m: m.group(1) + "%d, %d, %d" % tuple(rgb(new)), text)
 
 
+# Mint keeps "suggested" buttons green in every variant; Cherry uses the accent.
+SUGGESTED = "#6DB442"
+
+
 def make_theme(source, target, old, new):
     """Copy a theme, recolor its text files and rename it. Returns files recolored."""
     shutil.copytree(source, target)
@@ -47,6 +51,7 @@ def make_theme(source, target, old, new):
                 continue
             out = recolor(text, old, new)
             changed += out != text
+            out = recolor(out, SUGGESTED, new)
             if name == "index.theme":
                 out = out.replace(old_name, new_name)
             if out != text:

@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gio, GLib, Gtk  # noqa: E402
 
-VERSION = "0.1"
+VERSION = "1.0 beta"
 
 # (icon, title, text, command)
 STEPS = [

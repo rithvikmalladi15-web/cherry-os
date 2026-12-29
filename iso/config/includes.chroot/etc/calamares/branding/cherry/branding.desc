@@ -6,10 +6,10 @@ windowExpanding: normal
 strings:
   productName: Cherry
   shortProductName: Cherry
-  version: "0.1"
-  shortVersion: "0.1"
-  versionedName: Cherry 0.1
-  shortVersionedName: Cherry 0.1
+  version: "1.0 beta"
+  shortVersion: "1.0 beta"
+  versionedName: Cherry 1.0 beta
+  shortVersionedName: Cherry 1.0 beta
   bootloaderEntryName: Cherry
 images:
   productLogo: "logo.svg"
