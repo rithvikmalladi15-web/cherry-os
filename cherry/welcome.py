@@ -1,0 +1,153 @@
+"""Cherry Welcome: header bar, sidebar, pages and Launch rows."""
+import subprocess
+import sys
+
+import settings
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gio, GLib, Gtk  # noqa: E402
+
+VERSION = "0.1"
+
+# (icon, title, text, command)
+STEPS = [
+    ("document-revert", "System Snapshots",
+     "Set up snapshots now. If an update breaks something, you can roll back.",
+     ["timeshift-launcher"]),
+    ("software-update-available", "Updates", "See what is ready to install.",
+     ["gnome-software", "--mode=updates"]),
+    ("preferences-system", "System Settings",
+     "Set up your screens, mouse, keyboard and panel.", ["cinnamon-settings"]),
+    ("system-software-install", "Software Manager",
+     "Get games, tools and anything else.", ["gnome-software"]),
+    ("security-high", "Firewall", "Check that the firewall is on.", ["gufw"]),
+]
+
+
+def label(text, bold=False, center=False):
+    w = Gtk.Label(label=text, wrap=True, xalign=0.5 if center else 0)
+    if bold:
+        w.set_markup("<b>%s</b>" % GLib.markup_escape_text(text))
+    return w
+
+
+class Welcome(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app)
+        self.set_default_size(800, 600)
+        self.set_icon_name("cherry")
+        self.set_titlebar(Gtk.HeaderBar(title="Welcome", show_close_button=True))
+
+        self.stack = Gtk.Stack()
+        self.stack.add_titled(self.home(), "home", "Welcome")
+        self.stack.add_titled(self.steps(), "steps", "First Steps")
+        side = Gtk.StackSidebar(stack=self.stack)
+        side.set_size_request(176, -1)
+
+        body = Gtk.Box()
+        body.pack_start(side, False, False, 0)
+        body.pack_start(self.stack, True, True, 0)
+
+        startup = Gtk.CheckButton(label="Show this dialog at startup")
+        startup.set_active(settings.show_at_startup())
+        startup.connect("toggled", self.on_startup)
+        bar = Gtk.ActionBar()
+        bar.pack_end(startup)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        root.pack_start(body, True, True, 0)
+        root.pack_start(bar, False, False, 0)
+        self.add(root)
+
+    def home(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10,
+                      valign=Gtk.Align.CENTER, margin=32)
+        logo = Gtk.Image.new_from_icon_name("cherry", Gtk.IconSize.DIALOG)
+        logo.set_pixel_size(112)
+        go = Gtk.Button(label="Let’s go", halign=Gtk.Align.CENTER)
+        go.get_style_context().add_class("suggested-action")
+        go.connect("clicked", lambda _: self.stack.set_visible_child_name("steps"))
+        for w in (logo, label("Welcome to Cherry", bold=True, center=True),
+                  label("Version %s, based on Debian 13" % VERSION, center=True), go):
+            box.pack_start(w, False, False, 0)
+        return box
+
+    def steps(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=22, margin=24)
+        box.pack_start(self.colors(), False, False, 0)
+        for icon, title, text, command in STEPS:
+            box.pack_start(self.row(icon, title, text, command), False, False, 0)
+        scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scroll.add(box)
+        return scroll
+
+    def row(self, icon, title, text, command):
+        row = Gtk.Box(spacing=18)
+        image = Gtk.Image.new_from_icon_name(icon + "-symbolic", Gtk.IconSize.DIALOG)
+        image.set_valign(Gtk.Align.START)
+        column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        button = Gtk.Button(label="Launch", halign=Gtk.Align.CENTER)
+        button.get_style_context().add_class("suggested-action")
+        button.connect("clicked", lambda _: self.launch(command))
+        for w in (label(title, bold=True), label(text), button):
+            column.pack_start(w, False, False, 0)
+        row.pack_start(image, False, False, 0)
+        row.pack_start(column, True, True, 0)
+        return row
+
+    def colors(self):
+        current = Gio.Settings.new("org.cinnamon.desktop.interface").get_string("gtk-theme")
+        accent, dark = settings.parse_theme(current)
+        self.accent = Gtk.ComboBoxText()
+        for name in settings.ACCENTS:
+            self.accent.append(name, name)
+        self.accent.set_active_id(accent)
+        self.dark = Gtk.Switch(active=dark, valign=Gtk.Align.CENTER)
+        self.accent.connect("changed", self.apply_theme)
+        self.dark.connect("notify::active", self.apply_theme)
+        box = Gtk.Box(spacing=12)
+        for w in (label("Desktop color", bold=True), self.accent,
+                  label("Dark mode"), self.dark):
+            box.pack_start(w, False, False, 0)
+        return box
+
+    def apply_theme(self, *_):
+        for command in settings.theme_commands(self.accent.get_active_id(),
+                                               self.dark.get_active()):
+            self.launch(command)
+
+    def launch(self, command):
+        try:
+            Gio.Subprocess.new(command, Gio.SubprocessFlags.NONE)
+        except GLib.Error as error:
+            dialog = Gtk.MessageDialog(
+                transient_for=self, modal=True, message_type=Gtk.MessageType.ERROR,
+                buttons=Gtk.ButtonsType.CLOSE, text="Could not open %s" % command[0])
+            dialog.format_secondary_text(error.message)
+            dialog.run()
+            dialog.destroy()
+
+    def on_startup(self, button):
+        try:
+            settings.set_show_at_startup(button.get_active())
+        except OSError as error:
+            print("cherry-welcome: could not save: %s" % error, file=sys.stderr)
+
+
+def main():
+    if "--autostart" in sys.argv and not settings.show_at_startup():
+        return 0
+    app = Gtk.Application(application_id="org.cherryos.Welcome")
+
+    def activate(app):
+        window = app.get_active_window() or Welcome(app)
+        window.show_all()
+        window.present()
+
+    app.connect("activate", activate)
+    return app.run([])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

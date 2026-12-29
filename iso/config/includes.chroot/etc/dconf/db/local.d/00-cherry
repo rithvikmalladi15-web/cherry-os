@@ -1,0 +1,33 @@
+[org/cinnamon/desktop/interface]
+gtk-theme='Cherry-Dark'
+icon-theme='Mint-Y-Red'
+font-name='Ubuntu 10'
+
+[org/cinnamon/theme]
+name='Cherry-Dark'
+
+[org/cinnamon/desktop/wm/preferences]
+theme='Cherry-Dark'
+titlebar-font='Ubuntu Medium 10'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+monospace-font-name='Ubuntu Mono 12'
+
+[org/cinnamon/desktop/background]
+picture-options='none'
+color-shading-type='solid'
+primary-color='#1B1E25'
+
+[org/cinnamon]
+panels-height=['1:40']
+
+[org/cinnamon/desktop/sound]
+event-sounds=false
+
+[org/cinnamon/sounds]
+login-enabled=false
+logout-enabled=false
+plug-enabled=false
+unplug-enabled=false
+notification-enabled=false

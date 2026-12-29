@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architecture amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --binary-image iso-hybrid \
+  --debian-installer none \
+  --uefi-secure-boot enable \
+  --apt-recommends true \
+  --bootappend-live "boot=live components quiet splash hostname=cherry username=cherry" \
+  --iso-application "Cherry" \
+  --iso-volume "CHERRY_0_1" \
+  "$@"

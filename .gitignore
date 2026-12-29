@@ -1,0 +1,11 @@
+build/
+*.iso
+*.img
+*.qcow2
+*.utm
+*.gguf
+*.key
+*.pem
+.DS_Store
+__pycache__/
+design/shot/

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Update Manager</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.ui{--bg:#1B1E25;--surf:#232730;--raise:#2C313C;--line:#3A404D;--text:#E6E8EC;--muted:#A9B0BF;--accent:#D2042D;--r:6px;--rc:3px;font:400 14px/1.45 'Ubuntu',system-ui,sans-serif;color:var(--text)}
+h1,h2,h3,.d{margin:0}
+h1{font-size:20px;font-weight:500;line-height:1.25}h2{font-size:16px;font-weight:700}h3{font-size:14px;font-weight:700}
+.mono{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid #FF7A8C;outline-offset:1px}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:var(--rc);padding:4px 16px;min-height:32px;text-align:center}
+.btn:hover{border-color:var(--muted)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#F4F5F7}
+.win{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.28);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 16px;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.bar b{flex:1;text-align:center;font-weight:500}
+.wb{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--raise);font-size:12px;line-height:1;flex:none}
+.wb.x:hover{background:var(--accent)}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;padding:4px 12px;border-radius:var(--rc)}
+.item:hover{background:var(--raise)}
+.item.on{background:var(--raise);font-weight:700}
+.group{border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:none}
+.row{display:flex;align-items:center;gap:16px;min-height:48px;padding:8px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row .t{flex:1;min-width:0}
+.sw{appearance:none;width:38px;height:22px;margin:0;border-radius:11px;background:var(--raise);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:'';position:absolute;width:16px;height:16px;top:2px;left:2px;border-radius:50%;background:#C6CBD6}
+.sw:checked{background:var(--accent);border-color:var(--accent)}
+.sw:checked::after{left:18px;background:#E6E8EC}
+input[type=range]{appearance:none;flex:1;min-width:0;margin:0;height:4px;border-radius:2px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#E6E8EC;border:2px solid var(--muted)}
+.seg{display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rc);padding:2px}
+.seg button{flex:1;text-align:center;padding:4px 10px;border-radius:var(--rc);white-space:nowrap}
+button,.item,.row,.ui{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn:active,.wb:active,.pin:active{transform:scale(.96)}
+.sw,.sw::after{transition:left .18s ease,background-color .18s ease,border-color .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)} to{opacity:1;transform:none} }
+@keyframes enter{from{opacity:0;transform:translateX(12px)} to{opacity:1;transform:none} }
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.9)} to{opacity:1;transform:none} }
+.pop{animation:pop .18s ease-out}
+.enter{animation:enter .25s ease-out}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){ *,*::after{animation:none!important;transition:none!important} }
+</style>
+</helmet>
+<div class="ui win" style="width:900px;height:560px"><div class="bar"><span style="width:96px"></span><b>Update Manager</b><span class="wb" aria-hidden="true">&#8211;</span><span class="wb" aria-hidden="true">&#9633;</span><button class="wb x" aria-label="Close">&#215;</button></div><div style="display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)"><button class="btn" onClick="{{ clear }}">Clear</button><button class="btn" onClick="{{ all }}">Select All</button><button class="btn">Refresh</button><button class="btn go" onClick="{{ install }}">Install Updates</button></div><div style="display:flex;gap:12px;padding:6px 16px;background:var(--bg);font-weight:500"><span style="width:20px"></span><span style="width:96px">Type</span><span style="flex:1">Name</span><span style="width:120px">New Version</span></div><main style="flex:1;overflow:auto"><sc-for list="{{ rows }}" as="r"><label style="display:flex;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);align-items:center"><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.flip }}" style="width:20px;accent-color:var(--accent)"><span style="width:96px" class="muted">{{ r.type }}</span><span style="flex:1">{{ r.name }}</span><span style="width:120px" class="mono">[VERSION]</span></label></sc-for><sc-if value="{{ empty }}"><p style="text-align:center;padding:48px">Your system is up to date</p></sc-if></main><div class="muted" style="padding:8px 16px;border-top:1px solid var(--line);background:var(--bg)">{{ status }}</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":560}}'>
+class Component extends DCLogic { state={sel:[0,1,2],done:[]}; renderVals(){ const s=this.state, U=[['Security','Firefox'],['Security','OpenSSL'],['Software','Cinnamon']]; const rows=U.map(([type,name],i)=>({type,name,i,on:s.sel.includes(i),flip:()=>this.setState({sel:s.sel.includes(i)?s.sel.filter(x=>x!==i):s.sel.concat(i)})})).filter(r=>!s.done.includes(r.i)); const n=rows.filter(r=>r.on).length; return {rows,empty:!rows.length,status:n+' updates selected',clear:()=>this.setState({sel:[]}),all:()=>this.setState({sel:[0,1,2]}),install:()=>this.setState({done:s.done.concat(s.sel),sel:[]})}; } }
+</script>
+</body>
+</html>

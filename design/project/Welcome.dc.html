@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.ui{--bg:#1B1E25;--surf:#232730;--raise:#2C313C;--line:#3A404D;--text:#E6E8EC;--muted:#A9B0BF;--accent:#D2042D;--r:6px;--rc:3px;font:400 14px/1.45 'Ubuntu',system-ui,sans-serif;color:var(--text)}
+h1,h2,h3,.d{margin:0}
+h1{font-size:20px;font-weight:500;line-height:1.25}h2{font-size:16px;font-weight:700}h3{font-size:14px;font-weight:700}
+.mono{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid #FF7A8C;outline-offset:1px}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:var(--rc);padding:4px 16px;min-height:32px;text-align:center}
+.btn:hover{border-color:var(--muted)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#F4F5F7}
+.win{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.28);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 16px;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.bar b{flex:1;text-align:center;font-weight:500}
+.wb{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--raise);font-size:12px;line-height:1;flex:none}
+.wb.x:hover{background:var(--accent)}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;padding:4px 12px;border-radius:var(--rc)}
+.item:hover{background:var(--raise)}
+.item.on{background:var(--raise);font-weight:700}
+.group{border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:none}
+.row{display:flex;align-items:center;gap:16px;min-height:48px;padding:8px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row .t{flex:1;min-width:0}
+.sw{appearance:none;width:38px;height:22px;margin:0;border-radius:11px;background:var(--raise);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:'';position:absolute;width:16px;height:16px;top:2px;left:2px;border-radius:50%;background:#C6CBD6}
+.sw:checked{background:var(--accent);border-color:var(--accent)}
+.sw:checked::after{left:18px;background:#E6E8EC}
+input[type=range]{appearance:none;flex:1;min-width:0;margin:0;height:4px;border-radius:2px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#E6E8EC;border:2px solid var(--muted)}
+.seg{display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rc);padding:2px}
+.seg button{flex:1;text-align:center;padding:4px 10px;border-radius:var(--rc);white-space:nowrap}
+button,.item,.row,.ui{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn:active,.wb:active,.pin:active{transform:scale(.96)}
+.sw,.sw::after{transition:left .18s ease,background-color .18s ease,border-color .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)} to{opacity:1;transform:none} }
+@keyframes enter{from{opacity:0;transform:translateX(12px)} to{opacity:1;transform:none} }
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.9)} to{opacity:1;transform:none} }
+.pop{animation:pop .18s ease-out}
+.enter{animation:enter .25s ease-out}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){ *,*::after{animation:none!important;transition:none!important} }
+
+.hb{height:46px;display:flex;align-items:center;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.side{width:176px;flex:none;background:var(--bg);border-right:1px solid var(--line);padding:6px}
+.side button{display:block;width:100%;text-align:left;padding:7px 12px;border-radius:var(--rc)}
+.side button:hover{background:var(--raise)}
+.first{display:flex;gap:18px;padding:0 0 22px}
+.first h3{font-size:15px;margin-bottom:2px}
+.first p{margin:0 0 8px}
+.launch{background:var(--accent);color:#F4F5F7;border-radius:var(--rc);padding:4px 18px;min-height:28px}
+.launch:hover{filter:brightness(1.1)}
+.sq{width:22px;height:22px;border-radius:3px}
+</style>
+</helmet>
+<div class="ui win" style="width:800px;height:600px;--bg:{{ bg }};--surf:{{ surf }};--raise:{{ raise }};--line:{{ line }};--text:{{ text }};--muted:{{ muted }};--accent:{{ accent }}"><div class="hb"><span style="width:96px"></span><b style="flex:1;text-align:center">Welcome</b><span style="width:96px;display:flex;justify-content:flex-end;gap:6px"><span class="wb" aria-hidden="true">&#8211;</span><span class="wb" aria-hidden="true">&#9633;</span><button class="wb x" aria-label="Close">&#215;</button></span></div><div style="display:flex;flex:1;min-height:0"><nav class="side"><sc-for list="{{ nav }}" as="n"><button onClick="{{ n.go }}" style="background:{{ n.bg }}">{{ n.label }}</button></sc-for></nav><main style="flex:1;min-width:0;overflow:auto"><sc-if value="{{ home }}"><div class="enter" style="padding:24px 32px 8px"><div style="text-align:center;padding-top:56px"><svg width="112" height="112" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><path d="M40.5 14.5L24 5L7.5 14.5v19L24 43l16.5-9.5" fill="none" stroke="#D2042D" stroke-width="9"/></svg><h1 style="font-size:28px;font-weight:300;margin-top:20px">Welcome to Cherry</h1><p class="muted" style="margin:4px 0 28px">Version 0.1, based on Debian 13</p><button class="launch" onClick="{{ start }}">Let’s go</button></div></div></sc-if><sc-if value="{{ steps }}"><div class="enter" style="padding:24px 32px 8px"><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><div style="flex:1;min-width:0"><h3>Desktop Colors</h3><p>Pick a color, and a light or dark desktop.</p><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 8px"><sc-for list="{{ accents }}" as="o"><button class="sq" aria-label="{{ o.title }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="background:{{ o.color }};box-shadow:{{ o.shadow }}"></button></sc-for></div><label style="display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 10px">Dark mode<input type="checkbox" class="sw" checked="{{ isDark }}" onChange="{{ flip }}"></label><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/></svg></span><div style="flex:1;min-width:0"><h3>System Snapshots</h3><p>Set up snapshots now. If an update breaks something, you can roll back.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div style="flex:1;min-width:0"><h3>Driver Manager</h3><p>Most hardware works already. Check here for graphics or Wi-Fi drivers.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg></span><div style="flex:1;min-width:0"><h3>Update Manager</h3><p>The shield in the panel tells you when updates are ready.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div style="flex:1;min-width:0"><h3>System Settings</h3><p>Set up your screens, mouse, keyboard and panel.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg></span><div style="flex:1;min-width:0"><h3>Software Manager</h3><p>Get a browser, games, local AI tools and anything else.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/></svg></span><div style="flex:1;min-width:0"><h3>Firewall</h3><p>Check that the firewall is on.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div></div></sc-if><sc-if value="{{ docs }}"><div class="enter" style="padding:24px 32px 8px"><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h6"/></svg></span><div style="flex:1;min-width:0"><h3>User Guide</h3><p>How to install, update and recover Cherry.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/></svg></span><div style="flex:1;min-width:0"><h3>New Features</h3><p>What changed in this version.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg></span><div style="flex:1;min-width:0"><h3>Release Notes</h3><p>Known problems and how to work around them.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div></div></sc-if><sc-if value="{{ help }}"><div class="enter" style="padding:24px 32px 8px"><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span><div style="flex:1;min-width:0"><h3>Cherry Doctor</h3><p>Checks your system and writes a report you can read before sharing.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div style="flex:1;min-width:0"><h3>Forums</h3><p>Ask other people who use Cherry.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div></div></sc-if><sc-if value="{{ give }}"><div class="enter" style="padding:24px 32px 8px"><div class="first"><span style="flex:none;color:var(--muted)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><div style="flex:1;min-width:0"><h3>Contribute</h3><p>Report a bug, translate, or send a patch.</p><div style="text-align:center"><button class="launch" onClick="{{ launch }}">Launch</button></div></div></div></div></sc-if><div class="muted" role="status" style="padding:0 32px 12px;text-align:center">{{ opened }}</div></main></div><div style="display:flex;justify-content:flex-end;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line)"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked="{{ startup }}" onChange="{{ toggleStartup }}" style="accent-color:var(--accent)">Show this dialog at startup</label></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":600}}'>
+class Component extends DCLogic {
+state={page:'home',dark:true,accent:'Cherry',startup:true,opened:''};
+renderVals(){
+const s=this.state,set=o=>this.setState(o);
+const colors={Cherry:'#D2042D',Green:'#257A43',Blue:'#1F6FD0',Violet:'#7C4DBE',Amber:'#A8530F'};
+const t=s.dark?{bg:'#1B1E25',surf:'#232730',raise:'#2C313C',line:'#3A404D',text:'#E6E8EC',muted:'#A9B0BF'}:{bg:'#E9EBF0',surf:'#F7F8FA',raise:'#DDE1E9',line:'#CDD2DC',text:'#1B1E25',muted:'#4F5666'};
+const nav=[['home','Welcome'],['steps','First Steps'],['docs','Documentation'],['help','Help'],['give','Contribute']].map(([k,label])=>({label,bg:s.page===k?t.raise:'transparent',go:()=>set({page:k,opened:''})}));
+const o={};['home','steps','docs','help','give'].forEach(k=>o[k]=s.page===k);
+return Object.assign(o,t,{nav,accent:colors[s.accent],isDark:s.dark,startup:s.startup,opened:s.opened,
+accents:Object.keys(colors).map(n=>({title:n,color:colors[n],on:s.accent===n,shadow:s.accent===n?'0 0 0 2px '+t.text:'none',pick:()=>set({accent:n})})),
+start:()=>set({page:'steps'}),flip:()=>set({dark:!s.dark}),toggleStartup:()=>set({startup:!s.startup}),
+launch:()=>set({opened:'Opens in the real system.'})});
+}
+}
+</script>
+</body>
+</html>

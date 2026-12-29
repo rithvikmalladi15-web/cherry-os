@@ -1,0 +1,16 @@
+#!/bin/sh
+# Apply Cherry defaults. Any failure stops the build.
+set -e
+
+for d in /usr/share/themes/Cherry-Dark/cinnamon /usr/share/themes/Cherry-Dark/gtk-3.0 \
+         /usr/share/themes/Cherry-Light/gtk-3.0 /usr/share/icons/Mint-Y-Red; do
+    [ -d "$d" ] || { echo "cherry: missing $d" >&2; exit 1; }
+done
+
+dconf update
+
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+grep -q '^ENABLED=yes' /etc/ufw/ufw.conf
+systemctl enable ufw.service
+
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor

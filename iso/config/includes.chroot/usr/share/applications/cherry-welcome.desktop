@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=First steps with Cherry
+Exec=cherry-welcome
+Icon=cherry
+Categories=GTK;System;

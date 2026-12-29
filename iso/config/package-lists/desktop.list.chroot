@@ -1,0 +1,13 @@
+cinnamon-core
+cinnamon-l10n
+xorg
+lightdm
+slick-greeter
+mint-y-icons
+fonts-ubuntu
+fonts-noto-core
+fonts-noto-color-emoji
+dconf-cli
+xdg-user-dirs
+xdg-desktop-portal-xapp
+xdg-desktop-portal-gtk

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Exec=cherry-welcome --autostart
+Icon=cherry
+OnlyShowIn=X-Cinnamon;
