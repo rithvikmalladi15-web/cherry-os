@@ -1,14 +1,17 @@
 name: Build ISO
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['design/**', 'docs/**', '**.md']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   iso:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+          - {arch: amd64, runner: ubuntu-24.04}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     container:
       image: debian:trixie
@@ -25,7 +28,7 @@ jobs:
         run: sh scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: cherry-iso
+          name: cherry-iso-${{ matrix.arch }}
           path: |
             build/iso/*.iso
             build/iso/SHA256SUMS

@@ -5,5 +5,3 @@ firmware-atheros
 firmware-brcm80211
 firmware-amd-graphics
 firmware-sof-signed
-intel-microcode
-amd64-microcode

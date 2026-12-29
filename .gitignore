@@ -9,3 +9,4 @@ build/
 .DS_Store
 __pycache__/
 design/shot/
+lfs/*.tar.zst

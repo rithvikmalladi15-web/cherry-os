@@ -2,7 +2,7 @@
 set -e
 lb config noauto \
   --distribution trixie \
-  --architecture amd64 \
+  --architecture "$(dpkg --print-architecture)" \
   --archive-areas "main contrib non-free non-free-firmware" \
   --binary-image iso-hybrid \
   --debian-installer none \

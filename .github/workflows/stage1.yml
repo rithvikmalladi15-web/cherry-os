@@ -1,0 +1,29 @@
+name: LFS stage 1
+on:
+  push:
+    branches: [main]
+    paths: ['lfs/**', '.github/workflows/stage1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison gawk m4 texinfo patch wget zstd python3
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+      - name: Build
+        run: sudo bash lfs/stage1.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage1
+          path: lfs/stage1.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
