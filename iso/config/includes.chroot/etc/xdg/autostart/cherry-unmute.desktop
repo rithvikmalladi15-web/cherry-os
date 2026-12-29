@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Cherry sound setup
+Exec=cherry-unmute
+NoDisplay=true
+OnlyShowIn=X-Cinnamon;

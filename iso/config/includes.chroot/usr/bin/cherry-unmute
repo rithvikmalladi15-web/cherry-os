@@ -1,0 +1,7 @@
+#!/bin/sh
+# Once per user: make sure sound is not muted on first login.
+mark="${XDG_CONFIG_HOME:-$HOME/.config}/cherry/unmuted"
+[ -e "$mark" ] && exit 0
+sleep 3
+wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.6 &&
+    mkdir -p "$(dirname "$mark")" && touch "$mark"

@@ -7,3 +7,4 @@ fuse3
 x11-utils
 iproute2
 libcanberra-pulse
+qemu-guest-agent
