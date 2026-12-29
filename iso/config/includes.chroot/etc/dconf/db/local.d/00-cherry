@@ -1,7 +1,7 @@
 [org/cinnamon/desktop/interface]
 gtk-theme='Cherry-Dark'
 icon-theme='Mint-Y-Grey'
-font-name='Ubuntu 10'
+font-name='Ubuntu 10.5'
 
 [org/cinnamon/theme]
 name='Cherry-Dark'
@@ -40,3 +40,7 @@ logout-enabled=false
 plug-enabled=false
 unplug-enabled=false
 notification-enabled=false
+
+[org/cinnamon/settings-daemon/plugins/xsettings]
+hinting='slight'
+antialiasing='grayscale'

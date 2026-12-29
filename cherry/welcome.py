@@ -25,6 +25,25 @@ STEPS = [
 ]
 
 
+# Sizes from design/project/Welcome.dc.html; colors come from the theme.
+CSS = b"""
+.cherry-welcome stacksidebar row label { padding: 7px 12px; }
+.cherry-welcome stacksidebar list { padding: 6px; }
+.cherry-welcome stacksidebar row { border-radius: 4px; }
+.cherry-welcome .cherry-title { font-size: 28px; font-weight: 300; }
+.cherry-welcome .cherry-go { padding: 4px 18px; }
+"""
+
+PAGES = [
+    ("docs", "Documentation", "How to use Cherry, and what each tool does.",
+     "https://github.com/rithvikmalladi15-web/cherry-os#readme"),
+    ("help", "Help", "Found a bug or stuck? Report it.",
+     "https://github.com/rithvikmalladi15-web/cherry-os/issues"),
+    ("contribute", "Contribute", "Cherry is open source. Ideas and fixes are welcome.",
+     "https://github.com/rithvikmalladi15-web/cherry-os"),
+]
+
+
 def label(text, bold=False, center=False):
     w = Gtk.Label(label=text, wrap=True, xalign=0.5 if center else 0)
     if bold:
@@ -36,12 +55,19 @@ class Welcome(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.set_default_size(800, 600)
+        self.get_style_context().add_class("cherry-welcome")
+        css = Gtk.CssProvider()
+        css.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(
+            self.get_screen(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.set_icon_name("cherry")
         self.set_titlebar(Gtk.HeaderBar(title="Welcome", show_close_button=True))
 
         self.stack = Gtk.Stack()
         self.stack.add_titled(self.home(), "home", "Welcome")
         self.stack.add_titled(self.steps(), "steps", "First Steps")
+        for name, title, text, url in PAGES:
+            self.stack.add_titled(self.page(title, text, url), name, title)
         side = Gtk.StackSidebar(stack=self.stack)
         side.set_size_request(176, -1)
 
@@ -61,15 +87,30 @@ class Welcome(Gtk.ApplicationWindow):
         self.add(root)
 
     def home(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10,
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4,
                       valign=Gtk.Align.CENTER, margin=32)
         logo = Gtk.Image.new_from_icon_name("cherry", Gtk.IconSize.DIALOG)
         logo.set_pixel_size(112)
         go = Gtk.Button(label="Let’s go", halign=Gtk.Align.CENTER)
         go.get_style_context().add_class("suggested-action")
+        go.get_style_context().add_class("cherry-go")
+        go.set_margin_top(20)
         go.connect("clicked", lambda _: self.stack.set_visible_child_name("steps"))
-        for w in (logo, label("Welcome to Cherry", bold=True, center=True),
-                  label("Version %s, based on Debian 13" % VERSION, center=True), go):
+        title = label("Welcome to Cherry", center=True)
+        title.get_style_context().add_class("cherry-title")
+        title.set_margin_top(14)
+        version = label("Version %s, based on Debian 13" % VERSION, center=True)
+        version.get_style_context().add_class("dim-label")
+        for w in (logo, title, version, go):
+            box.pack_start(w, False, False, 0)
+        return box
+
+    def page(self, title, text, url):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
+                      valign=Gtk.Align.CENTER, margin=32)
+        link = Gtk.Button(label="Open", halign=Gtk.Align.CENTER)
+        link.connect("clicked", lambda _: self.launch(["xdg-open", url]))
+        for w in (label(title, bold=True, center=True), label(text, center=True), link):
             box.pack_start(w, False, False, 0)
         return box
 
