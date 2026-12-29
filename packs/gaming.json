@@ -1,0 +1,3 @@
+{"name": "Gaming", "summary": "Steam, Lutris, Heroic, GameMode and MangoHud. Steam is available on Intel/AMD only.",
+ "apt": ["lutris", "gamemode", "mangohud", "steam-devices"],
+ "flatpak": [{"id": "com.valvesoftware.Steam", "arch": ["amd64"]}, {"id": "com.heroicgameslauncher.hgl"}]}

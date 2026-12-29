@@ -1,0 +1,21 @@
+calamares
+calamares-settings-debian
+btrfs-progs
+cryptsetup
+cryptsetup-initramfs
+keyutils
+dosfstools
+efibootmgr
+os-prober
+shim-signed
+wmctrl
+zenity
+#if ARCHITECTURES amd64
+grub-efi-amd64
+grub-efi-amd64-signed
+grub-pc-bin
+#endif
+#if ARCHITECTURES arm64
+grub-efi-arm64
+grub-efi-arm64-signed
+#endif

@@ -1,0 +1,4 @@
+mode = "performance"
+do-not-disturb = true
+night-light = false
+animations = false

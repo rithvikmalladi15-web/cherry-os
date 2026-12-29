@@ -1,5 +1,7 @@
 # Cherry OS: Build Plan v3 (Linux From Scratch)
 
+> 2026-12-29: 1.0 is now built on Debian 13 (`iso/`), not from scratch. The Linux From Scratch plan below is paused.
+
 **Calm, private, quiet by default. A Linux desktop that asks before it acts and can always be undone.**
 
 Decided 2026-12-29: Cherry is built from source following Linux From Scratch, not from Debian. Mint code may be reused where its license allows. Keep license notices; never use the Mint name or logo.

@@ -2,8 +2,7 @@
 
 Debian 13 and Cinnamon. Calm, private, quiet by default. Plan: [docs/PLAN.md](docs/PLAN.md).
 
-Cherry is moving to a from-source (Linux From Scratch) build; see the plan.
-The `iso/` folder is an earlier Debian prototype.
+Cherry 1.0 beta is built on Debian 13; see `iso/`. A from-source build (`lfs/`) is paused.
 
 ## Prototype build
 

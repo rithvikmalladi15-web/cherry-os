@@ -1,0 +1,5 @@
+# Data only: presets cannot run code.
+mode = "power-saver"
+do-not-disturb = true
+night-light = true
+animations = false

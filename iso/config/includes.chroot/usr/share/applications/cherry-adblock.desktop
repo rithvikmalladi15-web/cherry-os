@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Ad Blocking
+Comment=Block ads and trackers
+Exec=cherry-adblock
+Icon=security-high
+Categories=GTK;Settings;

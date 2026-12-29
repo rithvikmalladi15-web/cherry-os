@@ -1,0 +1,3 @@
+#!/bin/sh
+# Steam launch option: cherry-game %command%
+exec python3 /usr/lib/cherry/userconfig.py game "$@"

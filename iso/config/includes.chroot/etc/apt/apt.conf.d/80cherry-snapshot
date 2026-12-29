@@ -1,0 +1,1 @@
+DPkg::Pre-Install-Pkgs { "if [ -x /usr/bin/cherry-snapshot ]; then /usr/bin/cherry-snapshot apt-hook || true; fi"; };

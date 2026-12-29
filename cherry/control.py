@@ -73,6 +73,10 @@ class Control(Gtk.ApplicationWindow):
         box.pack_start(report, False, False, 0)
         for text, command in (("Updates", ["gnome-software", "--mode=updates"]),
                               ("Firewall", ["gufw"]),
+                              ("Layout", ["cherry-layout"]),
+                              ("Browsers", ["cherry-browsers"]),
+                              ("Packs", ["cherry-packs"]),
+                              ("Ad blocking", ["cherry-adblock"]),
                               ("All settings", ["cinnamon-settings"])):
             button = Gtk.Button(label=text)
             button.connect("clicked", self.launch, command)

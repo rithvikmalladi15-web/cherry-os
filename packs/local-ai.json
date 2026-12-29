@@ -1,0 +1,3 @@
+{"name": "Local AI", "summary": "Alpaca with Ollama, listening on this computer only. No models are included; you choose and download them inside the app.",
+ "apt": [],
+ "flatpak": [{"id": "com.jeffser.Alpaca", "env": {"OLLAMA_HOST": "127.0.0.1:11434"}}, {"id": "com.jeffser.Alpaca.Plugins.Ollama"}]}

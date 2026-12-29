@@ -24,6 +24,8 @@ cp "$OUT/mint-themes/debian/copyright" "$ROOT/LICENSE" "$inc/usr/share/doc/cherr
 
 mkdir -p "$inc/usr/lib/cherry"
 install -m 644 "$ROOT"/cherry/*.py "$inc/usr/lib/cherry/"
+rm -rf "$inc/usr/lib/cherry/packs"
+cp -R "$ROOT/packs" "$inc/usr/lib/cherry/packs"
 chmod 755 "$OUT/iso/auto/config" "$inc"/usr/bin/cherry* "$OUT"/iso/config/hooks/normal/*.hook.chroot
 
 cd "$OUT/iso"

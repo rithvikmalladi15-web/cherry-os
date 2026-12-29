@@ -1,0 +1,3 @@
+{"name": "Dev", "summary": "Git, compilers, Python, Node.js, Podman and editors.",
+ "apt": ["git", "build-essential", "python3-venv", "python3-pip", "nodejs", "npm", "podman", "geany", "meld", "shellcheck"],
+ "flatpak": []}

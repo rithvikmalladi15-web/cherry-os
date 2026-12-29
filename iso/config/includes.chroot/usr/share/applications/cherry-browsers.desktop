@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Browsers
+Comment=Install a web browser
+Exec=cherry-browsers
+Icon=web-browser
+Categories=GTK;Settings;

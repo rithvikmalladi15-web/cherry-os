@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Layout
+Comment=Choose a panel layout
+Exec=cherry-layout
+Icon=preferences-desktop
+Categories=GTK;Settings;

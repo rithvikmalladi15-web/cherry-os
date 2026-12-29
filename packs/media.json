@@ -1,0 +1,3 @@
+{"name": "Media", "summary": "VLC, GIMP, Audacity, OBS Studio, Kdenlive, HandBrake and FFmpeg.",
+ "apt": ["vlc", "gimp", "audacity", "obs-studio", "kdenlive", "handbrake", "ffmpeg"],
+ "flatpak": []}

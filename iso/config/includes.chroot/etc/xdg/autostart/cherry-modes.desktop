@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Cherry mode hooks
+Exec=cherry-hooks watch
+NoDisplay=true

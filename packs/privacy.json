@@ -1,0 +1,3 @@
+{"name": "Privacy", "summary": "Password manager, encrypted folders, metadata cleaner, WireGuard and Tor Browser.",
+ "apt": ["keepassxc", "gocryptfs", "mat2", "wireguard-tools"],
+ "flatpak": [{"id": "org.torproject.torbrowser-launcher"}]}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Cherry
+Comment=Install Cherry to this computer
+Exec=cherry-install
+Icon=cherry
+Categories=System;

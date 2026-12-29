@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Packs
+Comment=Optional sets of apps
+Exec=cherry-packs
+Icon=system-software-install
+Categories=GTK;Settings;

@@ -1,0 +1,10 @@
+[Unit]
+Description=Turn Cherry ad blocking back on if it was paused at shutdown
+ConditionPathExists=/var/lib/cherry/adblock.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cherry-admin adblock resume
+
+[Install]
+WantedBy=multi-user.target

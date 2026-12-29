@@ -1,0 +1,6 @@
+#!/bin/sh
+# Replace Debian's installer launchers and give the Cherry branding its logo.
+set -e
+cp /usr/share/icons/hicolor/scalable/apps/cherry.svg /etc/calamares/branding/cherry/logo.svg
+rm -f /usr/share/applications/calamares-install-debian.desktop /usr/share/applications/calamares.desktop
+find /etc/xdg/autostart -name '*calamares*' -delete

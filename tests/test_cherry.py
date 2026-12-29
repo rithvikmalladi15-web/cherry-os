@@ -73,13 +73,13 @@ class ImageTest(unittest.TestCase):
         names = []
         for path in glob.glob(os.path.join(ROOT, "iso/config/package-lists/*.chroot")):
             with open(path) as f:
-                names += f.read().split()
+                names += [l.strip() for l in f if l.strip() and not l.startswith("#")]
         self.assertEqual(len(names), len(set(names)))
 
     def test_desktop_and_dconf_files_parse(self):
         files = glob.glob(os.path.join(INC, "**/*.desktop"), recursive=True)
         files.append(os.path.join(INC, "etc/dconf/db/local.d/00-cherry"))
-        self.assertEqual(len(files), 4)
+        self.assertGreaterEqual(len(files), 4)
         for path in files:
             parser = configparser.ConfigParser(interpolation=None)
             with open(path) as f:

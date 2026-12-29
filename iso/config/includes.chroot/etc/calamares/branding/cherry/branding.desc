@@ -1,0 +1,24 @@
+---
+componentName: cherry
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+strings:
+  productName: Cherry
+  shortProductName: Cherry
+  version: "0.1"
+  shortVersion: "0.1"
+  versionedName: Cherry 0.1
+  shortVersionedName: Cherry 0.1
+  bootloaderEntryName: Cherry
+images:
+  productLogo: "logo.svg"
+  productIcon: "logo.svg"
+  productWelcome: "logo.svg"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+  SidebarBackground: "#2b2b2b"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#ffffff"
+  SidebarBackgroundCurrent: "#a3243b"
