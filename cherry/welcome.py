@@ -129,7 +129,8 @@ class Welcome(Gtk.ApplicationWindow):
 
     def row(self, icon, title, text, command):
         row = Gtk.Box(spacing=18)
-        image = Gtk.Image.new_from_icon_name(icon + "-symbolic", Gtk.IconSize.DIALOG)
+        image = Gtk.Image.new_from_icon_name("cherry-step-" + icon, Gtk.IconSize.DIALOG)
+        image.set_pixel_size(40)
         image.set_valign(Gtk.Align.START)
         column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         button = Gtk.Button(label="Launch", halign=Gtk.Align.CENTER)

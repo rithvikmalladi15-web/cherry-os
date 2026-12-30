@@ -1,0 +1,17 @@
+[Icon Theme]
+Name=Cherry
+Comment=The icons on the Cherry design boards
+Inherits=Mint-Y-Grey,Adwaita,hicolor
+Directories=scalable/apps,scalable/places
+
+[scalable/apps]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable

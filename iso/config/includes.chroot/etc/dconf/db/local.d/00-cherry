@@ -1,6 +1,6 @@
 [org/cinnamon/desktop/interface]
 gtk-theme='Cherry-Dark'
-icon-theme='Mint-Y-Grey'
+icon-theme='Cherry'
 font-name='Ubuntu 10.5'
 
 [org/cinnamon/theme]

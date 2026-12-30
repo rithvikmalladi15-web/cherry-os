@@ -18,3 +18,8 @@ systemctl enable ufw.service
 systemctl --global enable cherry-guard.path
 
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor
+
+# Workspace buttons as small boxes (design board), not panel-height blocks.
+ws=/usr/share/cinnamon/applets/workspace-switcher@cinnamon.org/applet.js
+sed -i 's/this\.actor\.set_height(applet\._panelHeight);/this.actor.set_y_expand(false); this.actor.set_y_align(2);/' "$ws"
+grep -q 'set_y_align(2)' "$ws"

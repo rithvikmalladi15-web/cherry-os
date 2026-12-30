@@ -61,6 +61,15 @@ def slate(text):
     return GREY.sub(tint, text)
 
 
+# Workspace switcher as drawn on design/project/Desktop.dc.html.
+PANEL_CSS = """
+.workspace-switcher { spacing: 4px; }
+.workspace-button { width: 24px; height: 18px; height: 18px; border: 1px solid rgba(141, 149, 168, 0.45);
+  border-radius: 4px; background-color: transparent; font-size: 11px; }
+.workspace-button:outlined { background-color: %(accent)s; border-color: %(accent)s; color: #F4F5F7; }
+"""
+
+
 def make_theme(source, target, old, new):
     """Copy a theme, recolor its text files and rename it. Returns files recolored."""
     shutil.copytree(source, target)
@@ -82,6 +91,8 @@ def make_theme(source, target, old, new):
             out = recolor(out, SUGGESTED, new)
             if "Dark" in new_name and name.endswith((".css", "rc", ".xml")):
                 out = slate(out)
+            if name == "cinnamon.css":
+                out += PANEL_CSS % {"accent": new}
             if name == "index.theme":
                 out = out.replace(old_name, new_name)
             if out != text:
