@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Focus Timer
+Exec=cherry-focus
+Icon=appointment-soon
+Categories=GTK;Utility;

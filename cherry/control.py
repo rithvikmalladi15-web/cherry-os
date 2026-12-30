@@ -87,6 +87,8 @@ class Control(Gtk.ApplicationWindow):
                               ("Private notes", ["cherry-vault"]),
                               ("Bandwidth limit", ["cherry-netlimit"]),
                               ("Email aliases", ["cherry-alias"]),
+                              ("Focus timer", ["cherry-focus"]),
+                              ("Free up space", ["cherry-cleanup"]),
                               ("All settings", ["cinnamon-settings"]))):
             button = Gtk.Button(label=text)
             button.connect("clicked", self.launch, command)

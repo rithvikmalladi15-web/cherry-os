@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Free Up Space
+Exec=cherry-cleanup
+Icon=edit-clear
+Categories=GTK;Utility;

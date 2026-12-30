@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cherry"))
 
 import alias  # noqa: E402
+import cleanup  # noqa: E402
 import netlimit  # noqa: E402
 import scale  # noqa: E402
 import sounds  # noqa: E402
@@ -30,6 +31,18 @@ class More(unittest.TestCase):
         self.assertEqual(netlimit.interface("default via 10.0.0.1 dev eth0"), "eth0")
         self.assertEqual(len(netlimit.commands("eth0", 0, 0)), 2)
         self.assertEqual(len(netlimit.commands("eth0", 5, 5)), 5)
+
+    def test_cleanup_keeps_folder_and_link_targets(self):
+        with tempfile.TemporaryDirectory() as root:
+            keep, cache = Path(root, "keep"), Path(root, "cache")
+            keep.mkdir()
+            cache.mkdir()
+            (keep / "file").write_text("x")
+            (cache / "old").write_text("abc")
+            (cache / "link").symlink_to(keep)
+            cleanup.clear(cache)
+            self.assertEqual(list(cache.iterdir()), [])
+            self.assertTrue((keep / "file").exists())
 
     def test_alias(self):
         self.assertRegex(alias.make("me+x@example.com", "My Shop!"),
