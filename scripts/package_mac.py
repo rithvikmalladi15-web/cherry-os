@@ -30,7 +30,7 @@ def config():
                  "BalloonDevice": False, "DebugLog": False, "PS2Controller": False,
                  "RTCLocalTime": False, "TPMDevice": False, "TSO": False,
                  "InterruptRemapping": True, "MemoryLock": True},
-        "Display": [{"Hardware": "virtio-gpu-pci", "DynamicResolution": False,
+        "Display": [{"Hardware": "virtio-gpu-gl-pci", "DynamicResolution": False,
                      "NativeResolution": True, "UpscalingFilter": "Linear",
                      "DownscalingFilter": "Linear"}],
         "Drive": [drive("cherry.iso", "CD", "USB", True),

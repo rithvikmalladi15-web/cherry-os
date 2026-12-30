@@ -1,0 +1,44 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: "Build ISO run id", required: true}
+      tag: {description: "Release tag", required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the ISOs
+        run: |
+          for a in arm64 amd64; do
+            gh run download "$RUN" -n "cherry-iso-$a" -D "iso/$a-dl"
+            (cd "iso/$a-dl" && sha256sum -c SHA256SUMS)
+          done
+      - name: Package
+        run: |
+          mkdir out
+          python3 scripts/package_mac.py iso/arm64-dl/*.iso out/Cherry-mac.zip
+          mv iso/amd64-dl/*.iso out/Cherry-pc-amd64.iso
+          (cd out && sha256sum * > SHA256SUMS)
+      - name: Publish
+        run: |
+          cat > notes.md <<'N'
+          Early beta. It has had little testing, so keep backups and expect bugs.
+
+          **Apple Silicon Mac:** install UTM, download `Cherry-mac.zip`, unzip it, double-click `Cherry OS.utm`, press play.
+
+          **PC (64-bit Intel or AMD):** write `Cherry-pc-amd64.iso` to a USB stick with Rufus or balenaEtcher and boot from it. Not yet tested on real PC hardware.
+
+          Both start as a live system: changes are lost on shutdown unless you install it.
+
+          Built on Debian 13 and Cinnamon. Each package keeps its own license.
+          N
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --prerelease --title "Cherry OS 1.0 beta" --notes-file notes.md
