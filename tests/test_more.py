@@ -14,10 +14,10 @@ import tile  # noqa: E402
 
 
 class More(unittest.TestCase):
-    def test_scale_picks_the_connected_output(self):
-        text = "Screen 0: x\nVirtual-1 connected primary\n   1280x800 60\n   2560x1600 60\n"
-        self.assertEqual(scale.pick(text), "Virtual-1")
-        self.assertIsNone(scale.pick("Virtual-1 connected\n   1280x800 60\n"))
+    def test_scale_reads_output_and_timing(self):
+        self.assertEqual(scale.connected("Screen 0: x\nVirtual-1 connected primary\n"), "Virtual-1")
+        self.assertIsNone(scale.connected("Virtual-1 disconnected\n"))
+        self.assertEqual(scale.modeline('# x\nModeline "a" 1.5 2 3\n'), ["1.5", "2", "3"])
 
     def test_tiles_stay_on_screen(self):
         for count in range(1, 5):
