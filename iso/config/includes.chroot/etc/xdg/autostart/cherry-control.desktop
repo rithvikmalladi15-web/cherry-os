@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Cherry Control Center (ready in the background)
+Exec=cherry-control --daemon
+NoDisplay=true

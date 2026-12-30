@@ -19,7 +19,7 @@ LAYOUTS = (
     ("dock", "Dock", "Taller bottom panel with centred apps that hides behind windows."),
     ("coder", "Coder", "Thin top panel with four workspaces and a switcher."),
 )
-MAIN = ("menu@cinnamon.org", "separator@cinnamon.org", "grouped-window-list@cinnamon.org")
+MAIN = ("menu@cherry", "menu@cinnamon.org", "separator@cinnamon.org", "grouped-window-list@cinnamon.org")
 SWITCHER = "workspace-switcher@cinnamon.org"
 
 

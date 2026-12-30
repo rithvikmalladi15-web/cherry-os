@@ -59,3 +59,13 @@ class More(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MenuTest(unittest.TestCase):
+    def test_categories(self):
+        import importlib.util
+        if importlib.util.find_spec("gi") is None:
+            self.skipTest("no GTK")
+        import menu
+        self.assertEqual(menu.categories_of("x", "Game;"), {"all", "game"})
+        self.assertIn("priv", menu.categories_of("cherry-vault", ""))
