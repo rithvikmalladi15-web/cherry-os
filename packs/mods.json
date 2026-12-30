@@ -1,0 +1,3 @@
+{"name": "Desktop Mods", "summary": "Quiet extras: a dock, desktop widgets, extra icons and changing wallpapers.",
+ "apt": ["plank", "conky-std", "papirus-icon-theme", "variety"],
+ "flatpak": []}

@@ -12,7 +12,7 @@ class PacksTest(unittest.TestCase):
     def test_all_packs_load_on_both_arches(self):
         for machine in ("amd64", "arm64"):
             self.assertEqual(sorted(catalog.load_packs(machine=machine)),
-                             ["dev", "gaming", "local-ai", "media", "privacy"])
+                             ["dev", "gaming", "local-ai", "media", "mods", "privacy"])
 
     def test_steam_is_amd64_only(self):
         ids = [f["id"] for f in catalog.load_packs(machine="arm64")["gaming"]["flatpak"]]

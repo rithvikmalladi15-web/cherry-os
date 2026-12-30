@@ -16,3 +16,8 @@ gnome-software
 gnome-software-plugin-flatpak
 flatpak
 timeshift
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libfuse2t64
