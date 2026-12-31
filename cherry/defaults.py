@@ -8,8 +8,7 @@ DEFAULTS = {
     "calendar": {"use-custom-format": True, "custom-format": "%H:%M%n%a %e %b"},
     "panel-launchers": {"launcherList": [
         "cherry-pin-files.desktop", "cherry-pin-web.desktop",
-        "cherry-pin-terminal.desktop", "cherry-pin-software.desktop",
-        "cherry-pin-control.desktop"]},
+        "cherry-pin-terminal.desktop", "cherry-pin-software.desktop"]},
     "workspace-switcher": {"display-type": "buttons"},
     "grouped-window-list": {"pinned-apps": []},
 }

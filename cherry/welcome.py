@@ -22,6 +22,10 @@ STEPS = [
     ("system-software-install", "Software Manager",
      "Get games, tools and anything else.", ["gnome-software"]),
     ("security-high", "Firewall", "Check that the firewall is on.", ["gufw"]),
+    ("preferences-system", "Cherry Settings",
+     "Security, privacy, gaming and local AI in one place.", ["cherry-settings-hub"]),
+    ("security-high", "Cherry Doctor", "Checks your system and shows a report.",
+     ["x-terminal-emulator", "-e", "sh", "-c", "cherry-doctor; echo; read -p 'Press Enter' _"]),
 ]
 
 
@@ -36,6 +40,11 @@ CSS = b"""
 .cherry-welcome .cherry-title { font-size: 28px; font-weight: 300; }
 .cherry-welcome .cherry-go { padding: 4px 18px; }
 """
+
+# the design board's colors, in settings.ACCENTS order
+SWATCHES = ("#D2042D", "#257A43", "#1F6FD0", "#7C4DBE", "#A8530F")
+SWATCH = """button.swatch { background: %s; color: #FFFFFF; min-width: 30px; min-height: 30px;
+    padding: 0; border-radius: 4px; border: none; box-shadow: none; text-shadow: none; }"""
 
 PAGES = [
     ("docs", "Documentation", "How to use Cherry, and what each tool does.",
@@ -144,23 +153,38 @@ class Welcome(Gtk.ApplicationWindow):
 
     def colors(self):
         current = Gio.Settings.new("org.cinnamon.desktop.interface").get_string("gtk-theme")
-        accent, dark = settings.parse_theme(current)
-        self.accent = Gtk.ComboBoxText()
-        for name in settings.ACCENTS:
-            self.accent.append(name, name)
-        self.accent.set_active_id(accent)
+        self.accent, dark = settings.parse_theme(current)
         self.dark = Gtk.Switch(active=dark, valign=Gtk.Align.CENTER)
-        self.accent.connect("changed", self.apply_theme)
         self.dark.connect("notify::active", self.apply_theme)
-        box = Gtk.Box(spacing=12)
-        for w in (label("Desktop color", bold=True), self.accent,
-                  label("Dark mode"), self.dark):
-            box.pack_start(w, False, False, 0)
+        box = Gtk.Box(spacing=10)
+        box.pack_start(label("Desktop color", bold=True), False, False, 0)
+        self.swatches = {}
+        for name, color in zip(settings.ACCENTS, SWATCHES):
+            button = Gtk.Button(valign=Gtk.Align.CENTER, tooltip_text=name)
+            button.get_accessible().set_name(name)
+            css = Gtk.CssProvider()
+            css.load_from_data((SWATCH % color).encode())
+            button.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+            button.get_style_context().add_class("swatch")
+            button.connect("clicked", self.pick, name)
+            self.swatches[name] = button
+            box.pack_start(button, False, False, 0)
+        self.mark()
+        box.pack_start(label("Dark mode"), False, False, 8)
+        box.pack_start(self.dark, False, False, 0)
         return box
 
+    def mark(self):
+        for name, button in self.swatches.items():
+            button.set_label("✓" if name == self.accent else " ")
+
+    def pick(self, _, name):
+        self.accent = name
+        self.mark()
+        self.apply_theme()
+
     def apply_theme(self, *_):
-        for command in settings.theme_commands(self.accent.get_active_id(),
-                                               self.dark.get_active()):
+        for command in settings.theme_commands(self.accent, self.dark.get_active()):
             self.launch(command)
 
     def launch(self, command):

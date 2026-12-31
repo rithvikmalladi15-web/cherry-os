@@ -2,6 +2,7 @@
 import shutil
 import subprocess
 import sys
+import threading
 
 import popup
 import tile
@@ -38,7 +39,7 @@ TOOLS = (("Updates", ["gnome-software", "--mode=updates"]), ("Firewall", ["gufw"
          ("App permissions", ["cherry-permissions"]), ("Private notes", ["cherry-vault"]),
          ("Bandwidth limit", ["cherry-netlimit"]), ("Email aliases", ["cherry-alias"]),
          ("Focus timer", ["cherry-focus"]), ("Free up space", ["cherry-cleanup"]),
-         ("All settings", ["cinnamon-settings"]))
+         ("Cherry Settings", ["cherry-settings-hub"]), ("All settings", ["cinnamon-settings"]))
 
 
 def active(unit, user=False):
@@ -62,6 +63,28 @@ def volume():
         return None
 
 
+SCREEN = ["gdbus", "call", "--session", "--dest", "org.cinnamon.SettingsDaemon.Power",
+          "--object-path", "/org/cinnamon/SettingsDaemon/Power", "--method"]
+
+
+def brightness():
+    """Percent, or None on a screen that has no backlight control."""
+    return percent(output(SCREEN + ["org.cinnamon.SettingsDaemon.Power.Screen.GetPercentage"]))
+
+
+def percent(reply):
+    digits = reply.strip("(),").split(",")[0].replace("uint32 ", "")
+    return int(digits) if digits.isdigit() and int(digits) <= 100 else None
+
+
+def updates(listing):
+    """The footer line, from `apt list --upgradable`."""
+    count = sum(1 for line in listing.splitlines() if "[upgradable" in line)
+    if not count:
+        return "Up to date"
+    return "%d update%s ready" % (count, "" if count == 1 else "s")
+
+
 class Control(popup.Popup):
     def __init__(self, app):
         super().__init__(app, right=True)
@@ -78,7 +101,22 @@ class Control(popup.Popup):
         self.tools()
         scroll.add(self.box)
         outer.pack_start(scroll, True, True, 0)
+        self.footer(outer)
         self.add(outer)
+
+    def footer(self, outer):
+        holder = popup.style(Gtk.Box(), "line")
+        label = popup.text("Checking for updates…", "muted", "note")
+        for side in ("start", "end", "top", "bottom"):
+            getattr(label, "set_margin_" + side)(12)
+        holder.pack_start(label, True, True, 0)
+        outer.pack_start(holder, False, False, 0)
+
+        def check():
+            text = updates(output(["env", "LC_ALL=C", "apt", "list", "--upgradable"]))
+            GLib.idle_add(lambda: label.set_text(text) and False)
+
+        threading.Thread(target=check, daemon=True).start()
 
     def heading(self, title):
         label = popup.text(title, "head")
@@ -156,6 +194,15 @@ class Control(popup.Popup):
                 ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "%d%%" % w.get_value()],
                 flags=GLib.SpawnFlags.SEARCH_PATH))
             self.line("Volume", slider, expand=True)
+        level = brightness()
+        if level is not None:
+            light = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 1, 100, 1)
+            light.set_draw_value(False)
+            light.set_value(level)
+            light.connect("value-changed", lambda w: GLib.spawn_async(
+                SCREEN + ["org.cinnamon.SettingsDaemon.Power.Screen.SetPercentage", str(int(w.get_value()))],
+                flags=GLib.SpawnFlags.SEARCH_PATH))
+            self.line("Brightness", light, expand=True)
         for title, schema, key, inverted in SWITCHES:
             if not has_key(schema, key):
                 continue

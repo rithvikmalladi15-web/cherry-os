@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Cherry Settings
+Comment=Security, privacy, gaming and local AI
+Exec=cherry-settings-hub
+Icon=cherry
+Categories=GTK;Settings;
